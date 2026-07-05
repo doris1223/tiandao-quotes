@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天道语录 - 丁元英经典台词</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 水墨背景装饰 -->
+    <div class="ink-bg">
+        <div class="ink-blob ink-blob-1"></div>
+        <div class="ink-blob ink-blob-2"></div>
+        <div class="ink-blob ink-blob-3"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">道</span>
+                <span class="logo-text">天道语录</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#quotes" class="nav-link">语录</a>
+                <a href="#characters" class="nav-link">人物</a>
+                <a href="#scenes" class="nav-link">经典场景</a>
+                <a href="#about" class="nav-link">关于</a>
+            </nav>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" title="切换主题">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索语录...">
+                    <button class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主横幅 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="brush-stroke">天</span>
+                <span class="brush-stroke">道</span>
+            </h1>
+            <p class="hero-subtitle">丁元英经典语录</p>
+            <p class="hero-desc">强势文化造就强者，弱势文化造就弱者</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-num" id="totalQuotes">60</span>
+                    <span class="stat-label">条语录</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">8</span>
+                    <span class="stat-label">个角色</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">7</span>
+                    <span class="stat-label">个经典场景</span>
+                </div>
+            </div>
+            <a href="#quotes" class="hero-btn">探索语录</a>
+        </div>
+        <div class="hero-decoration">
+            <div class="seal">元英</div>
+        </div>
+        <div class="scroll-hint">
+            <span>向下滚动</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 分类导航 -->
+    <section class="categories" id="quotes">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-deco">—</span>
+                语录分类
+                <span class="title-deco">—</span>
+            </h2>
+            <div class="category-grid">
+                <button class="category-btn active" data-category="all">
+                    <span class="cat-icon">全部</span>
+                    <span class="cat-count" id="count-all">0</span>
+                </button>
+                <button class="category-btn" data-category="culture">
+                    <span class="cat-icon">文化</span>
+                    <span class="cat-count" id="count-culture">0</span>
+                </button>
+                <button class="category-btn" data-category="business">
+                    <span class="cat-icon">商道</span>
+                    <span class="cat-count" id="count-business">0</span>
+                </button>
+                <button class="category-btn" data-category="philosophy">
+                    <span class="cat-icon">哲思</span>
+                    <span class="cat-count" id="count-philosophy">0</span>
+                </button>
+                <button class="category-btn" data-category="love">
+                    <span class="cat-icon">情缘</span>
+                    <span class="cat-count" id="count-love">0</span>
+                </button>
+                <button class="category-btn" data-category="life">
+                    <span class="cat-icon">人生</span>
+                    <span class="cat-count" id="count-life">0</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 语录列表 -->
+    <section class="quotes-section">
+        <div class="container">
+            <div class="quotes-grid" id="quotesGrid">
+                <!-- 语录将通过JavaScript动态加载 -->
+            </div>
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>未找到相关语录</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 人物介绍 -->
+    <section class="characters" id="characters">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-deco">—</span>
+                主要人物
+                <span class="title-deco">—</span>
+            </h2>
+            <div class="characters-grid" id="charactersGrid">
+                <!-- 人物将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 经典场景 -->
+    <section class="scenes" id="scenes">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-deco">—</span>
+                经典场景
+                <span class="title-deco">—</span>
+            </h2>
+            <div class="scenes-timeline" id="scenesTimeline">
+                <!-- 场景将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于部分 -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">
+                        <span class="title-deco">—</span>
+                        关于天道
+                        <span class="title-deco">—</span>
+                    </h2>
+                    <p>《天道》是2006年播出的电视剧，改编自豆豆的小说《遥远的救世主》。由王志文、左小青主演。</p>
+                    <p>剧中丁元英这个角色，以其深刻的思想、独特的商业智慧和对人性的洞察，成为无数观众心中的经典形象。</p>
+                    <p>他的每一句台词都值得反复品味，蕴含着对文化属性、商业规律、人性本质的深刻思考。</p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <span class="highlight-num">2006</span>
+                            <span class="highlight-label">首播年份</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-num">20</span>
+                            <span class="highlight-label">集电视剧</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-num">9.2</span>
+                            <span class="highlight-label">豆瓣评分</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-decoration">
+                    <div class="vertical-text">
+                        <span>道</span>
+                        <span>可</span>
+                        <span>道</span>
+                        <span>非</span>
+                        <span>常</span>
+                        <span>道</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">道</span>
+                    <span>天道语录</span>
+                </div>
+                <p class="footer-text">本站内容仅供学习交流，版权归原作者所有</p>
+                <div class="footer-links">
+                    <a href="#home">首页</a>
+                    <a href="#quotes">语录</a>
+                    <a href="#characters">人物</a>
+                    <a href="#scenes">场景</a>
+                    <a href="#about">关于</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部 -->
+    <button class="back-to-top" id="backToTop">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- 语录详情弹窗 -->
+    <div class="modal" id="quoteModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body">
+                <span class="modal-category" id="modalCategory"></span>
+                <p class="modal-text" id="modalText"></p>
+                <div class="modal-source" id="modalSource"></div>
+                <div class="modal-scene" id="modalScene"></div>
+                <button class="modal-copy" id="modalCopy">复制语录</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="quotes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
