@@ -213,12 +213,16 @@ function setupEventListeners() {
         }
     });
 
-    // 语录卡片点击
+    // 语录卡片点击 - 直接复制
     document.getElementById('quotesGrid').addEventListener('click', function(e) {
         const card = e.target.closest('.quote-card');
         if (card) {
             const id = parseInt(card.dataset.id);
-            openModal(id);
+            const quote = quotesData.find(q => q.id === id);
+            if (quote) {
+                copyToClipboard(quote.text);
+                showToast('已复制语录');
+            }
         }
     });
 
